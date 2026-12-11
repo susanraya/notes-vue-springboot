@@ -2,6 +2,35 @@
 openapi: 3.1.0
 info:
   title: notes vue springboot
-  version: architecture-v0
+  version: architecture-v1
   description: Designed API from the approved architecture (not extracted from code).
-paths: {}
+paths:
+  /health:
+    get:
+      summary: Liveness/version check for the Spring Boot backend. Returns status
+        and build version. No note data involved.
+      description: Liveness/version check for the Spring Boot backend. Returns status
+        and build version. No note data involved.
+      operationId: get_health
+      parameters: []
+      responses:
+        '200':
+          description: '{ status: "UP", version: "..." }'
+components:
+  schemas:
+    note:
+      type: object
+      properties:
+        id:
+          type: string
+        text:
+          type: string
+        last_edited_at:
+          type: string
+        created_at:
+          type: string
+      required:
+      - id
+      - text
+      - last_edited_at
+      - created_at
